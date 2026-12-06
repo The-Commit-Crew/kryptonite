@@ -18,6 +18,7 @@ __pycache__/
 *.cache/
 *.hw/
 *.ip_user_files/
+*.gen/
 *.runs
 *.xpr
 dfx_runtime.txt
@@ -31,7 +32,13 @@ Thumbs.db
 .idea/
 *.swp
 
-# --- Local FPGA key material (Board 1 public files can be tracked) ---
-/crypto/keys/*
-!/crypto/keys/board1/
-/crypto/.keygen-*/
+# --- Local Vivado project (create it in vivado/, see README) ---
+/vivado/
+
+# --- Demo key set: both boards' files are tracked so the build can be recreated.
+# Anything else dropped into keys/ stays local. ---
+/software/crypto/keys/*
+!/software/crypto/keys/board1/
+!/software/crypto/keys/board2/
+/software/crypto/.keygen-*/
+/software/crypto/kpke_out/
